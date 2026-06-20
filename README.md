@@ -27,24 +27,7 @@ The system verifies whether user-submitted claims are supported, contradicted, o
 
 AutoClaimAI processes claims through a decoupled, multi-stage pipeline:
 
-```mermaid
-flowchart TD
-    A[(claims.csv)] --> B[Claim Extractor]
-    B --> C[Gemini Vision Client]
-    C --> D[Identity Engine]
-    D --> E[Evidence Engine]
-    E --> F[Risk Engine]
-    F --> G[Decision Engine]
-    G --> H[(output.csv)]
-
-    subgraph "Verification & Security Shields"
-        C -. --> |"Magic-Byte AVIF Loader"| C1[Format Protection]
-        D -. --> |"cv2.matchTemplate"| D1[Duplicate crop-and-scale check]
-        D -. --> |"Visual Model Scans"| D2[Laptop/Car Model Check]
-        D -. --> |"Text Injection Scanner"| D3[Injection Blocker]
-        C -. --> |"Graceful Fallback Mode"| C2[Offline Parity Heuristics]
-    end
-```
+![System Architecture](architecture.png)
 
 ### Module Reference
 1. **[claim_extractor.py](code/claim_extractor.py):** extracts claimed objects, parts, and damage from chat logs.
